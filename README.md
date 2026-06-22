@@ -1,75 +1,59 @@
-# AI Website Copy Generator — Bay Leaf Café
+# 🚀 AI-Powered Local Business Copywriting Framework
 
-A prompt-engineering system that generates conversion-focused, publish-ready website copy for local businesses. Built and demonstrated using **Bay Leaf Café**, an independent neighborhood café in Visakhapatnam (Vizag), Andhra Pradesh, as the real client.
+Most local businesses—cafes, salons, clinics, coaching centers, and agencies—lose customers not because their service is bad, but because their website copy is unclear, the value proposition is weak, calls-to-action are confusing, or content feels generic and outdated. Hiring professional copywriters is expensive, and business owners often don’t know what to write.
 
-This repo contains the reusable prompt system (`/prompts`) and the actual generated copy for Bay Leaf Café (`/outputs`).
-
----
-
-## Business Chosen
-
-**Bay Leaf Café**, Visakhapatnam — a real, independently-run café offering South Indian breakfast, locally roasted filter coffee, all-day light meals, and quiet work-friendly seating. Chosen because it currently has no real website (only a Google Business listing and Instagram), making it a realistic candidate for this exact type of work.
-
-Full client details are in [`client-brief.md`](./client-brief.md).
+This project demonstrates how **Prompt Engineering + AI website tools** create real business value. It features a structured, repeatable prompt system designed to generate high-quality, conversion-focused website copy for local businesses—the exact type of high-value work web agencies sell to clients.
 
 ---
 
-## Tool Used
-
-**Claude** (claude.ai) — used for all prompt runs in this repo. The prompts in `/prompts` are model-agnostic and were also spot-checked in ChatGPT to confirm portability.
-
----
-
-## Prompt Logic
-
-The system is built as **one reusable framework**, not one-off copy for one business. It has four parts:
-
-1. **`tone_layer.md`** — a swappable tone block (Friendly / Professional / Confident-Simple). This gets pasted into every other prompt's `[TONE_INSTRUCTIONS]` placeholder. Changing only this block is enough to make the same three prompts sound correct for a salon, a clinic, or a coaching center instead of a café.
-
-2. **`homepage_prompt.md`** — generates a Headline, Sub-headline, and Intro. The prompt forces specificity by banning generic words ("quality", "affordable", "best") and requiring at least one real detail from the client brief, so the output can't collapse into stock marketing language.
-
-3. **`services_prompt.md`** — generates Service Name / What's Included / Why Choose This for every offering in one pass. The "Why Choose This" instruction explicitly requires connecting back to the business's stated differentiator *for that specific offering*, not just repeating the differentiator as boilerplate.
-
-4. **`cta_prompt.md`** — generates three CTA types (booking, trust, urgency). The trust-building CTA is the most important piece most local-business sites skip entirely: it's instructed to directly address a hesitation a *first-time* customer would have, rather than just listing more features.
-
-**Why this structure works as a system, not just a prompt:** every placeholder (`[BUSINESS_NAME]`, `[DIFFERENTIATOR]`, `[LOCAL_DETAIL]`, etc.) maps directly to a row in `client-brief.md`. To generate copy for a completely different business — a salon, a clinic, a coaching center — nothing in the prompt structure changes. Only the brief and the tone block change.
+## 🏬 Chosen Client: Bayleaf Cafe
+*   **Business Selected:** Bayleaf Cafe
+*   **Approach:** All assets have been designed as if this business is a real, paying client to ensure the work is realistic, portfolio-worthy, and completely sellable.
 
 ---
 
-## Before / After: Why the AI Output Is Better Than Generic Placeholder Text
+## 🧠 Prompt Logic & System Architecture
 
-| Generic placeholder copy | What the prompt system produced |
-|---|---|
-| "Welcome to Bay Leaf Café — quality food, great service, affordable prices." | "Slow mornings and good coffee, right in your neighborhood." — names the actual feeling of the place instead of three meaningless adjectives. |
-| "We offer the best coffee in town." | "Beans roasted in-house, in small batches, every week... roasted close to when you drink them, which is the whole point." — a specific, checkable claim instead of an unverifiable superlative. |
-| "Contact us to book a table." | "Book your weekend brunch table before 11 AM." — names the exact action and the exact reason to act now, both pulled from the real brunch-demand detail in the brief. |
+Instead of writing random, one-off content, this repository features a modular framework of repeatable prompts designed to produce conversion-focused copy. The architecture relies on cascading layers to guide the AI[cite: 1]:
+
+1.  **Context Base (`client-brief.md`):** Establishes the foundational business data, client pain points, and specific unique selling propositions (USPs) for Bayleaf Cafe[cite: 1].
+2.  **Persona Control (`prompts/tone_layer.md`):** Dictates the tone adaptation layer[cite: 1]. For this cafe, it enforces a **friendly** yet **confident and simple** language style, filtering out generic AI text in favor of business-specific vocabulary[cite: 1].
+3.  **Component Generators:**
+    *   `homepage_prompt.md`: Implements structural rules to generate a clear value-proposition headline, a target-benefit sub-headline, and a short intro section[cite: 1].
+    *   `services_prompt.md`: Structured to generate service names, exact inclusions, and explicit "why choose us" differentiators[cite: 1].
+    *   `cta_prompt.md`: Drives engagement using location-based urgency, trust-building copy, and clear booking prompts[cite: 1].
 
 ---
 
-## Repository Structure
+## 🛠️ Tools Used
 
-```
+### AI & Prompt Engineering Tools
+*   **Google Gemini** (https://gemini.google.com)[cite: 1]
+*   **ChatGPT** (https://chat.openai.com)[cite: 1]
+*   **Claude** (https://claude.ai)[cite: 1]
+
+### Production & Deployment Tools
+*   **Lovable** (https://lovable.dev) — For converting the generated copy directly into a live, production-ready website application[cite: 1].
+*   **Framer AI** (https://www.framer.com/ai) — For quick design execution and component layout[cite: 1].
+
+---
+
+## 📂 Repository Layout
+
+This public repository contains the complete structured prompt system and the generated ready-to-publish outputs[cite: 1]:
+
+```text
 bayleaf-cafe-website-copy/
-├── README.md
-├── client-brief.md
-├── prompts/
-│   ├── homepage_prompt.md
-│   ├── services_prompt.md
-│   ├── cta_prompt.md
-│   └── tone_layer.md
-└── outputs/
-    ├── homepage.md
-    ├── services.md
-    └── cta.md
-```
+├── README.md                     # Project overview, tools, and prompt logic
+├── client-brief.md               # Core client specifications for Bayleaf Cafe
+├── prompts/                      # Structured, reusable prompt frameworks
+│   ├── homepage_prompt.md        # Logic for Headline, Sub-headline, & Intro
+│   ├── services_prompt.md        # Logic for benefit-driven service breakdowns
+│   ├── tone_layer.md             # Rules for friendly, business-specific copy
+│   └── cta_prompt.md             # Logic for urgency and location-based CTAs
+└── outputs/                      # Final copy blocks ready for production deployment
+    ├── homepage.md               # Generated landing page content
+    ├── services.md               # Generated menu & service descriptions
+    └── cta.md                    # Generated high-conversion action sections
+<img width="1465" height="916" alt="Screenshot 2026-06-22 211638" src="https://github.com/user-attachments/assets/932147a6-8ec4-468f-ab31-a8bb07ac0723" />
 
----
-
-## Reusing This System for a Different Business
-
-1. Fill out a new `client-brief.md` for the new business.
-2. Pick the matching tone block from `tone_layer.md`.
-3. Run `homepage_prompt.md`, `services_prompt.md`, and `cta_prompt.md` with the new brief's details substituted into the placeholders.
-4. Save results into a new `/outputs` folder.
-
-No prompt structure needs to change — only the inputs.
